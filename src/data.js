@@ -86,6 +86,23 @@ export const PROJECT_GROUPS = [
 // PROJECT_GROUPS id above. First link renders as the primary button.
 export const PROJECTS = [
   {
+    id: 'travel-inquiry-intake',
+    group: 'ai-automation',
+    title: 'AI Inquiry Intake for Travel Agency',
+    status: 'Prototype',
+    pitch:
+      'Travel agencies spend hours reading inquiry emails, retyping details into spreadsheets, and writing near-identical replies. I built an end-to-end automation in Make.com that handles the repetitive work while keeping the agent in control.',
+    details: [
+      'The workflow reads each new inquiry and uses Gemini to extract the destination, dates, travelers, budget, trip type, and urgency. It filters out spam and saves each lead to a Google Sheets CRM, recognizing returning customers so there are no duplicates. It matches the destination to the agency\'s packages and writes a reply that lists options, never invents prices, and asks only for what\'s missing. The reply is saved as a Gmail draft for the agent to review, and the agent gets a Discord alert with a summary and an urgency flag. It also replies in Taglish when the customer writes in Taglish. If the AI step ever fails, the email is saved for manual review and the agent is warned, so no lead is lost.',
+      'Built with Make.com, Gemini, Gmail, Google Sheets, and Discord.',
+    ],
+    tags: ['Make.com', 'Gemini', 'Gmail', 'Google Sheets', 'Discord'],
+    links: [
+      { label: 'Watch demo', href: 'https://www.loom.com/share/450a24b632704218ac8f1467e9e7cfeb' },
+      { label: 'View on GitHub', href: 'https://github.com/kjcmartinezmisc-dev/travel-agency-inquiry' },
+    ],
+  },
+  {
     id: 'order-exception-triage',
     group: 'ai-automation',
     title: 'AI Order Exception Triage',
