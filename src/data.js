@@ -73,7 +73,7 @@ export const PROJECT_GROUPS = [
   {
     id: 'ai-automation',
     title: 'AI automation',
-    sub: 'Workflow prototypes built with n8n and LLMs, tested on mock data.',
+    sub: 'Workflow prototypes built with Make, n8n and LLMs, tested on mock data.',
   },
   {
     id: 'production',
