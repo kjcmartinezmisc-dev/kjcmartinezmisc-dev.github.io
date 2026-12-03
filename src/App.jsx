@@ -41,6 +41,26 @@ export default function App() {
     return () => io.disconnect();
   }, []);
 
+  // Cursor spotlight + tilt: feed pointer coords into --x/--y (glow)
+  // and --rx/--ry (3D lean) on each card. Delegated, so it works for
+  // cards rendered later too.
+  useEffect(() => {
+    const move = (e) => {
+      const el = e.target instanceof Element ? e.target.closest('.item,.group') : null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--x', `${e.clientX - r.left}px`);
+      el.style.setProperty('--y', `${e.clientY - r.top}px`);
+      const max = el.matches('.item') ? 3 : 6;
+      el.style.setProperty('--ry', `${(px - 0.5) * 2 * max}deg`);
+      el.style.setProperty('--rx', `${(0.5 - py) * 2 * max}deg`);
+    };
+    document.addEventListener('pointermove', move);
+    return () => document.removeEventListener('pointermove', move);
+  }, []);
+
   return (
     <>
       <Nav theme={theme} setTheme={setTheme} />

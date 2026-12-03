@@ -21,11 +21,22 @@ export default function Hero({ theme }) {
           </div>
         </div>
         <div className="photo">
-          {night ? (
-            <img className="night" src={nightPhoto} alt="Karlo Martinez standing outdoors at night" width="682" height="1024" />
-          ) : (
-            <img src={dayPhoto} alt="Karlo Martinez standing by a lake in a white shirt" width="640" height="800" />
-          )}
+          <img
+            src={dayPhoto}
+            className={night ? 'off' : undefined}
+            alt={night ? '' : 'Karlo Martinez standing by a lake in a white shirt'}
+            aria-hidden={night || undefined}
+            width="640"
+            height="800"
+          />
+          <img
+            className={'night' + (night ? '' : ' off')}
+            src={nightPhoto}
+            alt={night ? 'Karlo Martinez standing outdoors at night' : ''}
+            aria-hidden={night ? undefined : true}
+            width="682"
+            height="1024"
+          />
         </div>
       </div>
     </section>
